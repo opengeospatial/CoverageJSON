@@ -108,9 +108,6 @@ ParameterGroup "0..1" *-- "1..*" Parameter
 @enduml
 ....
 
-//##
-=== Version
-
 //## 2. Version
 === Version
 
