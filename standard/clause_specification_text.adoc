@@ -266,7 +266,34 @@ Example of a group describing uncertainty of a parameter by including the mean a
       "en": "Sea surface temperature"
     }
   },
-  "members": ["SST_mean", "SST_stddev"]
+  "members": ["SST_observed", "SST_mean", "SST_stddev"]
+}
+```
+where `"SST_observed"` references the following parameter:
+
+[%unnumbered%]
+```json
+{
+  "type" : "Parameter",
+  "id"   : "SST_Observed",
+  "observedProperty" : {
+    "id" : "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+    "label" : {
+      "en": "Sea Surface Temperature"
+    },
+    "description" : {
+      "en": "The temperature of sea water near the surface (including the part under sea-ice, if any), and not the skin temperature."
+    }
+  },
+  "unit" : {
+    "label" : {
+      "en": "Degree Kelvin"
+    },
+    "symbol": {
+      "value": "K",
+      "type": "http://www.opengis.net/def/uom/UCUM/"
+    }
+  }
 }
 ```
 where `"SST_mean"` references the following parameter:
@@ -275,6 +302,7 @@ where `"SST_mean"` references the following parameter:
 ```json
 {
   "type" : "Parameter",
+  "id"   : "SST_mean",
   "observedProperty" : {
     "label" : {
       "en": "Sea surface temperature daily mean"
@@ -300,6 +328,7 @@ and `"SST_stddev"` references the following parameter:
 ```json
 {
   "type" : "Parameter",
+  "id"   : "SST_stddev"
   "observedProperty" : {
     "label" : {
       "en": "Sea surface temperature standard deviation of daily mean"
