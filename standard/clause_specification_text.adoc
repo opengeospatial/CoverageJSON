@@ -108,9 +108,6 @@ ParameterGroup "0..1" *-- "1..*" Parameter
 @enduml
 ....
 
-//##
-=== Version
-
 //## 2. Version
 === Version
 
@@ -269,7 +266,34 @@ Example of a group describing uncertainty of a parameter by including the mean a
       "en": "Sea surface temperature"
     }
   },
-  "members": ["SST_mean", "SST_stddev"]
+  "members": ["SST_observed", "SST_mean", "SST_stddev"]
+}
+```
+where `"SST_observed"` references the following parameter:
+
+[%unnumbered%]
+```json
+{
+  "type" : "Parameter",
+  "id"   : "SST_Observed",
+  "observedProperty" : {
+    "id" : "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+    "label" : {
+      "en": "Sea Surface Temperature"
+    },
+    "description" : {
+      "en": "The temperature of sea water near the surface (including the part under sea-ice, if any), and not the skin temperature."
+    }
+  },
+  "unit" : {
+    "label" : {
+      "en": "Degree Kelvin"
+    },
+    "symbol": {
+      "value": "K",
+      "type": "http://www.opengis.net/def/uom/UCUM/"
+    }
+  }
 }
 ```
 where `"SST_mean"` references the following parameter:
@@ -278,6 +302,7 @@ where `"SST_mean"` references the following parameter:
 ```json
 {
   "type" : "Parameter",
+  "id"   : "SST_mean",
   "observedProperty" : {
     "label" : {
       "en": "Sea surface temperature daily mean"
@@ -303,6 +328,7 @@ and `"SST_stddev"` references the following parameter:
 ```json
 {
   "type" : "Parameter",
+  "id"   : "SST_stddev"
   "observedProperty" : {
     "label" : {
       "en": "Sea surface temperature standard deviation of daily mean"
@@ -579,6 +605,7 @@ Its general structure is:
 - For interoperability reasons it is RECOMMENDED that a domain object has the member `"domainType"` with a string value to indicate that the domain follows a certain structure (e.g. a time series, a vertical profile, a spatio-temporal 4D grid). See the section <<common_domain_types,Common Domain Types>> for details. Custom domain types may be used as recommended in the section <<extensions,Extensions>>.
 - A domain object MUST have the member `"axes"` which has as value an object where each key is an axis identifier and each value an axis object as defined below.
 - The `"axes"` member MUST NOT be empty.
+- The `"axes"` member may specify that coordinate values are simply listed for each axis, or may specify that some axes are `"composite"`, and specifies how coordinate values may be grouped in an array of arrays For example, it is usualy to specify a polygon as an array of pairs of (x,y) coordinates rather than listing all the x values, then all the y values. 
 - A domain object MAY have the member `"referencing"` where the value is an array of reference system connection objects as defined below.
 - A domain object MUST have a `"referencing"` member if the domain object is not part of a coverage collection or if the coverage collection does not have a `"referencing"` member.
 
@@ -591,7 +618,7 @@ Its general structure is:
 - The values of `"start"` and `"stop"` MUST be numbers, and the value of `"num"` an integer greater than zero. If the value of `"num"` is `1`, then `"start"` and `"stop"` MUST have identical values. For `num > 1`, the array elements of `"values"` MAY be reconstructed with the formula `start + i * step` where `i` is the ith element and in the interval `[0, num-1]` and `step = (stop - start) / (num - 1)`. If `num = 1` then `"values"` is `[start]`. Note that `"start"` can be greater than `"stop"` in which case the axis values are descending.
 - The value of `"dataType"` determines the structure of an axis value and its coordinates that are made available for referencing. The values of `"dataType"` defined in this Community Standard are `"primitive"`, `"tuple"`, and `"polygon"`. Custom values MAY be used as detailed in the <<extensions,Extensions>> section. For `"primitive"`, there is a single coordinate identifier and each axis value MUST be a number or string. For `"tuple"`, each axis value MUST be an array of fixed size of primitive values in a defined order, where the tuple size corresponds to the number of coordinate identifiers. For `"polygon"`, each axis value MUST be a GeoJSON Polygon coordinate array, where the order of coordinates is given by the `"coordinates"` array.
 - If missing, the member `"dataType"` defaults to `"primitive"` and MUST not be included for that default case.
-- If `"dataType"` is `"primitive"` and the associated reference system (see 6.1.2) defines a natural ordering of values then the array values in `"values"`, if existing, MUST be ordered monotonically, that is, increasing or decreasing.
+- If `"dataType"` is `"primitive"` and the associated reference system (see 9.8.1.2) defines a natural ordering of values then the array values in `"values"`, if existing, MUST be ordered monotonically, that is, increasing or decreasing.
 - The value of `"coordinates"` is a non-empty array of coordinate identifiers corresponding to the order of the coordinates defined by `"dataType"`.
 - If missing, the member `"coordinates"` defaults to a one-element array of the axis identifier and MUST NOT be included for that default case.
 - A coordinate identifier SHALL NOT be defined more than once in all axis objects of a domain object.
