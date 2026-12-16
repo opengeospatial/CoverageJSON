@@ -605,6 +605,7 @@ Its general structure is:
 - For interoperability reasons it is RECOMMENDED that a domain object has the member `"domainType"` with a string value to indicate that the domain follows a certain structure (e.g. a time series, a vertical profile, a spatio-temporal 4D grid). See the section <<common_domain_types,Common Domain Types>> for details. Custom domain types may be used as recommended in the section <<extensions,Extensions>>.
 - A domain object MUST have the member `"axes"` which has as value an object where each key is an axis identifier and each value an axis object as defined below.
 - The `"axes"` member MUST NOT be empty.
+- The `"axes"` member may specify that coordinate values are simply listed for each axis, or may specify that some axes are `"composite"`, and specifies how coordinate values may be grouped in an array of arrays For example, it is usualy to specify a polygon as an array of pairs of (x,y) coordinates rather than listing all the x values, then all the y values. 
 - A domain object MAY have the member `"referencing"` where the value is an array of reference system connection objects as defined below.
 - A domain object MUST have a `"referencing"` member if the domain object is not part of a coverage collection or if the coverage collection does not have a `"referencing"` member.
 
